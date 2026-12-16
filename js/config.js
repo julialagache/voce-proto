@@ -1,73 +1,70 @@
 /* =========================================================
    VOCE, Face à face : RÉGLAGES ET CONTENU
-   C'est le seul fichier à modifier pour changer les chants,
-   les textes ou les noms des fichiers audio.
+   C'est le seul fichier à modifier.
    ========================================================= */
 
 window.VOCE = {
 
-  // Nombre de pas à faire pour passer au chant suivant.
-  // À ajuster lors du test dans le couloir (mesure la distance entre deux paires de panneaux).
+  // Nombre de pas pour passer au chant suivant (à régler dans le couloir).
   pasParChant: 10,
 
-  // À partir de quel angle (en degrés) on entend 100 % de l'archive ou 100 % de la reprise.
-  // 40 = il faut tourner le téléphone d'environ 40° vers un mur.
+  // De combien il faut tourner le téléphone (en degrés) pour n'entendre qu'une version.
   angleComplet: 40,
 
-  // Lien vers les archives en ligne (écran de fin).
+  // Tant que le visiteur est tourné de moins de ce nombre de degrés, le chant reste caché à l'écran.
+  // Il doit se tourner vers un mur pour découvrir le titre et le chanteur.
+  angleCache: 12,
+
+  // Son qui « flotte » : volume général (0 à 1) et part d'écho (0 = son sec, 1 = très lointain).
+  volume: 0.6,
+  echo: 0.45,
+
+  // Fond : la caméra arrière du téléphone (on voit le couloir). Mettre false pour garder les photos.
+  camera: true,
+
   lienArchives: "https://risorse.patrimoniu.isula.corsica/",
 
-  // Les cinq comparaisons, dans l'ordre du couloir.
-  // Mets tes musiques dans le dossier audio/ avec exactement ces noms.
-  // Tant qu'un fichier manque, le site joue un son de test à la place.
+  // Photos de fond par défaut (noir et blanc). Tu peux en mettre une par chant.
+  photoArchive: "img/photo-archive.jpg",
+  photoReprise: "img/photo-reprise.jpg",
+
+  // Les cinq comparaisons. Mets tes musiques dans audio/ avec ces noms.
+  // Tant qu'un fichier manque, un son de test le remplace.
   chants: [
     {
-      titre: "PADRE",
-      type: "Madrigale à plusieurs voix",
-      phrase: "Trois voix qui tiennent ensemble. Ici, la polyphonie se transmet presque à l’identique.",
-      archive: { audio: "audio/1-padre-archive.mp3", image: "img/1-archive.jpg", titre: "PADRE",
-                 voix: "Chanteurs de Tagliu", annee: "1960", collecte: "François Flori" },
-      reprise: { audio: "audio/1-padre-reprise.mp3", image: "img/1-reprise.jpg", titre: "PADRE",
-                 voix: "A Cumpagnia", annee: "2019", detail: "« in paghjella »" }
+      phrase: "Trois voix qui tiennent ensemble depuis toujours",
+      archive: { titre: "Padre", qui: "Chanteurs de Tagliu", annee: "1960",
+                 audio: "audio/1-padre-archive.mp3", vignette: "img/1-archive.jpg" },
+      reprise: { titre: "Padre", qui: "A Cumpagnia", annee: "2019",
+                 audio: "audio/1-padre-reprise.mp3", vignette: "img/1-reprise.jpg" }
     },
     {
-      titre: "U LAMENTU",
-      type: "Lamentu, une seule voix",
-      phrase: "Une voix seule enregistrée dans un village, puis reprise par une cantatrice d’opéra.",
-      archive: { audio: "audio/2-lamentu-archive.mp3", image: "img/2-archive.jpg", titre: "U LAMENTU",
-                 voix: "Jean Simon Raffaelli", annee: "1948, Moltifau", collecte: "Félix Quilici" },
-      reprise: { audio: "audio/2-lamentu-reprise.mp3", image: "img/2-reprise.jpg", titre: "U LAMENTU",
-                 voix: "Marta Angelici", annee: "1955", detail: "avec guitare" }
+      phrase: "Une voix de village devenue une voix d’opéra",
+      archive: { titre: "U lamentu di Fasgianu", qui: "Jean Simon Raffaelli", annee: "1948",
+                 audio: "audio/2-lamentu-archive.mp3", vignette: "img/2-archive.jpg" },
+      reprise: { titre: "U lamentu di Fasgianu", qui: "Marta Angelici", annee: "1955",
+                 audio: "audio/2-lamentu-reprise.mp3", vignette: "img/2-reprise.jpg" }
     },
     {
-      titre: "U PINU",
-      type: "Chant d’amour, une lettre",
-      phrase: "Une lettre à une jeune fille. D’un village à l’autre, les paroles ne sont déjà plus les mêmes.",
-      archive: { audio: "audio/3-pinu-archive.mp3", image: "img/3-archive.jpg", titre: "U PINU",
-                 voix: "J. Mondoloni", annee: "1949, Zonza", collecte: "Félix Quilici" },
-      reprise: { audio: "audio/3-pinu-reprise.mp3", image: "img/3-reprise.jpg", titre: "U PINU",
-                 voix: "Diana di l’alba", annee: "1979", detail: "" }
+      phrase: "Une lettre d’amour qui change d’un village à l’autre",
+      archive: { titre: "U pinu tunisianu", qui: "J. Mondoloni", annee: "1949",
+                 audio: "audio/3-pinu-archive.mp3", vignette: "img/3-archive.jpg" },
+      reprise: { titre: "U pinu tunisianu", qui: "Diana di l’alba", annee: "1979",
+                 audio: "audio/3-pinu-reprise.mp3", vignette: "img/3-reprise.jpg" }
     },
     {
-      titre: "O ZIA MARIA",
-      type: "Voceru, chant de deuil",
-      phrase: "Un chant de deuil devenu un chant de joie, avec balafon, trombone et basse électrique.",
-      archive: { audio: "audio/4-ziamaria-archive.mp3", image: "img/4-archive.jpg", titre: "O ZIA MARIA",
-                 voix: "GhjuvanAndria Culioli", annee: "1962", collecte: "Félix Quilici" },
-      reprise: { audio: "audio/4-ziamaria-reprise.mp3", image: "img/4-reprise.jpg", titre: "A BALLATA",
-                 voix: "Zamballarana", annee: "1999", detail: "album Lucia" }
+      phrase: "Un chant de deuil devenu un chant de joie",
+      archive: { titre: "O zia Maria", qui: "GhjuvanAndria Culioli", annee: "1962",
+                 audio: "audio/4-ziamaria-archive.mp3", vignette: "img/4-archive.jpg" },
+      reprise: { titre: "A Ballata", qui: "Zamballarana", annee: "1999",
+                 audio: "audio/4-ziamaria-reprise.mp3", vignette: "img/4-reprise.jpg" }
     },
     {
-      titre: "U CATAGNONU",
-      type: "Poème chanté",
-      phrase: "Un poème d’amour à sa maison, chanté par le grand-père, puis par son petit-fils.",
-      // Pas d'image du son pour ce chant : le vers s'affiche à la place.
-      vers: "[un vers d’U Catagnonu, en corse]",
-      traduction: "[sa traduction en français]",
-      archive: { audio: "audio/5-catagnonu-archive.mp3", image: "", titre: "U CATAGNONU",
-                 voix: "GhjuvanAndria Culioli", annee: "1962", collecte: "Félix Quilici" },
-      reprise: { audio: "audio/5-catagnonu-reprise.mp3", image: "", titre: "U CATAGNONU",
-                 voix: "Jacques Culioli", annee: "2000", detail: "son petit-fils" }
+      phrase: "Le grand-père, puis son petit-fils",
+      archive: { titre: "U Catagnonu", qui: "GhjuvanAndria Culioli", annee: "1962",
+                 audio: "audio/5-catagnonu-archive.mp3", vignette: "" },
+      reprise: { titre: "U Catagnonu", qui: "Jacques Culioli", annee: "2000",
+                 audio: "audio/5-catagnonu-reprise.mp3", vignette: "" }
     }
   ]
 };
