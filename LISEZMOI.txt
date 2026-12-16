@@ -1,0 +1,72 @@
+VOCE, FACE À FACE : PROTOTYPE
+=============================
+
+CE QUE FAIT LE SITE
+- Accueil, puis calibrage : le visiteur se place face au fond du couloir.
+- Téléphone tourné vers la GAUCHE : on entend l'archive.
+  Téléphone tourné vers la DROITE : on entend la reprise.
+  Entre les deux : un mélange des deux voix. Le trait sur l'image suit le visiteur.
+- Quand le visiteur AVANCE (nombre de pas réglable), on passe à la comparaison suivante.
+- Boutons « Revenir » et « Suivant » en secours.
+- Écran de fin : « Garder » ou « Transformer », puis la liste des versions.
+
+
+1. AJOUTER TES MUSIQUES
+Mets tes fichiers dans le dossier audio/ avec EXACTEMENT ces noms (mp3 conseillé) :
+
+  1-padre-archive.mp3         1-padre-reprise.mp3
+  2-lamentu-archive.mp3       2-lamentu-reprise.mp3
+  3-pinu-archive.mp3          3-pinu-reprise.mp3
+  4-ziamaria-archive.mp3      4-ziamaria-reprise.mp3
+  5-catagnonu-archive.mp3     5-catagnonu-reprise.mp3
+
+Tant qu'un fichier manque, le site joue un son de test à la place : tu peux donc
+tester la boussole et les pas tout de suite.
+Conseil : un extrait de 1 à 2 minutes par fichier, en mp3 128 kbps, pour que ça charge vite.
+Le son tourne en boucle.
+
+
+2. MODIFIER LES TEXTES ET LES RÉGLAGES
+Tout est dans js/config.js :
+- pasParChant : nombre de pas pour passer au chant suivant (10 par défaut).
+  À régler pendant le test dans le couloir.
+- angleComplet : de combien il faut tourner le téléphone pour n'entendre qu'une
+  seule version (40° par défaut).
+- les titres, phrases, noms des chanteurs, années, images et vers d'U Catagnonu.
+
+
+3. TESTER SUR TON TÉLÉPHONE (OBLIGATOIRE : EN HTTPS)
+Les capteurs du téléphone (boussole, pas) ne marchent que si le site est en ligne
+en HTTPS. Le plus simple :
+- Netlify Drop : va sur app.netlify.com/drop et glisse le dossier entier. Tu obtiens
+  un lien en https à ouvrir sur ton téléphone.
+- ou GitHub Pages.
+Sur iPhone, le bouton « Commencer » demande l'autorisation des capteurs : il faut
+accepter.
+Pense à tester sur un iPhone ET sur un Android.
+
+
+4. TESTER SUR ORDINATEUR (SANS CAPTEURS)
+Sans boussole, le site passe en mode simulation :
+- un curseur pour « tourner » le téléphone, et un bouton « +1 pas » ;
+- ou les flèches gauche / droite du clavier, et la flèche du haut (ou espace) pour un pas.
+Ajoute ?sim=1 à la fin de l'adresse pour forcer ce mode.
+Attention : ouvert en double-cliquant sur index.html, certains navigateurs coupent le son.
+Passe plutôt par un petit serveur local ou par la version en ligne.
+
+
+5. QR CODES DE SECOURS (UN PAR PAIRE DE PANNEAUX)
+Chaque QR code renvoie vers l'adresse du site avec le numéro du chant :
+  https://ton-site.netlify.app/?zone=1   (Padre)
+  ...?zone=2   (U lamentu)
+  ...?zone=3   (U pinu)
+  ...?zone=4   (O zia Maria)
+  ...?zone=5   (U Catagnonu)
+
+
+6. CE QU'IL RESTE À FAIRE
+- Ajouter les musiques et les vraies images du son (dossier img/).
+- Remplacer le vers d'U Catagnonu dans config.js.
+- Envoyer les votes « Garder / Transformer » vers un formulaire en ligne ou Firebase
+  (pour l'instant, ils sont seulement gardés sur le téléphone ; voir « À FAIRE » dans js/app.js).
+- La réalité augmentée d'U Catagnonu (étape suivante).

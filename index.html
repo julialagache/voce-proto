@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E3A52">
+<title>Voce, Face à face</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=Instrument+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 1. ACCUEIL -->
+<section class="ecran ecran--bleu actif" id="accueil" aria-label="Accueil">
+  <div class="fragment" aria-hidden="true">
+    <span class="fragment__reflet">VOCE</span><span class="fragment__trait"></span><span class="fragment__mot">VOCE</span>
+  </div>
+  <div class="accueil__corps">
+    <div class="logo logo--clair" role="img" aria-label="Voce">
+      <span class="logo__reflet">VOCE</span><span class="logo__trait"></span><span class="logo__mot">VOCE</span>
+    </div>
+    <p class="accueil__titre">FACE À FACE</p>
+    <p class="accueil__texte">Ces chants n’ont pas de date de naissance. On connaît seulement le jour où quelqu’un les a enregistrés. Depuis, d’autres les chantent à leur façon.</p>
+    <p class="accueil__consigne mono">Mets tes écouteurs.<br>Tourne-toi à gauche : l’archive.<br>Tourne-toi à droite : aujourd’hui.<br>Avance : le chant suivant.</p>
+  </div>
+  <button class="bande" id="btn-commencer">COMMENCER</button>
+</section>
+
+<!-- 2. CALIBRAGE -->
+<section class="ecran ecran--papier" id="calibrage" aria-label="Calibrage">
+  <p class="mono petit">Avant de commencer</p>
+  <h1 class="titre-coupe">FACE AU COULOIR</h1>
+  <div class="plan" aria-hidden="true">
+    <div class="plan__mur plan__mur--g"></div>
+    <div class="plan__chemin"></div>
+    <div class="plan__toi"></div>
+    <div class="plan__mur plan__mur--d"></div>
+  </div>
+  <p class="texte">Place-toi au début du couloir, <b>face au fond</b>, le téléphone devant toi. Les archives sont sur le mur de gauche, les reprises sur le mur de droite.</p>
+  <p class="mono petit" id="etat-capteurs">Capteurs : en attente</p>
+  <button class="bande bande--bleue" id="btn-pret">JE SUIS PRÊT</button>
+</section>
+
+<!-- 3. UN CHANT -->
+<section class="ecran ecran--papier ecran--chant" id="chant" aria-label="Chant en cours">
+  <header class="chant__tete">
+    <span class="mono petit" id="chant-numero">1/5</span>
+    <span class="mono petit" id="chant-type">Madrigale</span>
+  </header>
+
+  <div class="scene" id="scene">
+    <div class="scene__cote scene__cote--archive" id="cote-archive"><img id="img-archive" alt=""><p class="scene__vers" id="vers-archive"></p></div>
+    <div class="scene__cote scene__cote--reprise" id="cote-reprise"><img id="img-reprise" alt=""><p class="scene__vers" id="vers-reprise"></p></div>
+    <div class="scene__trait" id="trait"></div>
+    <span class="scene__etiquette scene__etiquette--g mono" id="etiq-archive">ARCHIVE</span>
+    <span class="scene__etiquette scene__etiquette--d mono" id="etiq-reprise">AUJOURD’HUI</span>
+  </div>
+
+  <h1 class="titre-coupe" id="chant-titre">PADRE</h1>
+  <p class="texte" id="chant-phrase"></p>
+
+  <div class="fiche">
+    <div class="fiche__col" id="fiche-archive">
+      <p class="mono petit">Archive</p>
+      <p id="fa-voix"></p><p class="mono" id="fa-annee"></p><p class="mono petit" id="fa-collecte"></p>
+    </div>
+    <div class="fiche__col" id="fiche-reprise">
+      <p class="mono petit">Aujourd’hui</p>
+      <p id="fr-voix"></p><p class="mono" id="fr-annee"></p><p class="mono petit" id="fr-detail"></p>
+    </div>
+  </div>
+
+  <div class="marche">
+    <div class="marche__barre"><div class="marche__rempli" id="marche-rempli"></div></div>
+    <div class="marche__ligne">
+      <button class="lien" id="btn-revenir">‹ Revenir</button>
+      <span class="mono petit" id="marche-texte">Avance pour le chant suivant</span>
+      <button class="lien" id="btn-suivant">Suivant ›</button>
+    </div>
+  </div>
+
+  <!-- Simulation : s'affiche sur ordinateur, ou avec ?sim=1 dans l'adresse -->
+  <div class="sim" id="sim" hidden>
+    <label class="mono petit" for="sim-angle">Simulation : orientation du téléphone</label>
+    <input type="range" id="sim-angle" min="-90" max="90" value="0">
+    <button class="lien" id="sim-pas">+1 pas</button>
+  </div>
+</section>
+
+<!-- 4. FIN -->
+<section class="ecran ecran--bleu" id="fin" aria-label="Fin du parcours">
+  <p class="mono petit pale">Fin du parcours</p>
+  <h1 class="fin__question">POUR TOI, IL FAUT GARDER CES CHANTS COMME ILS ÉTAIENT, OU LES TRANSFORMER&nbsp;?</h1>
+  <p class="texte pale" id="fin-message">Ta réponse est anonyme.</p>
+  <div class="fin__versions" id="fin-versions" hidden></div>
+  <div class="fin__choix" id="fin-choix">
+    <button class="fin__bouton fin__bouton--garder" data-choix="garder">GARDER</button>
+    <button class="fin__bouton fin__bouton--transformer" data-choix="transformer">TRANSFORMER</button>
+  </div>
+</section>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
