@@ -41,10 +41,10 @@ window.VOCE = {
       // TODO à vérifier avec le responsable des archives : c'est sans doute la version
       // de Jules Bernardini et ses fils, 11.09.1973, fonds W. Laade.
       archive: { titre: "Ecco bella", qui: "Jules Bernardini et ses fils", annee: "1973",
-                 audio: "audio/1-padre-archive.mp3", vignette: "img/1-archive.jpg" },
+                 audio: "audio/1-eccobella-archive.mp3", vignette: "img/1-archive.jpg" },
       // TODO : année de l'enregistrement d'A Cumpagnia (youtube.com/watch?v=kz01g_ThwWI)
       reprise: { titre: "Ecco bella", qui: "A Cumpagnia", annee: "",
-                 audio: "audio/1-padre-reprise.mp3", vignette: "img/1-reprise.jpg" }
+                 audio: "audio/1-eccobella-reprise.mp3", vignette: "img/1-reprise.jpg" }
     },
     {
       phrase: "Une voix de village devenue une voix d’opéra",

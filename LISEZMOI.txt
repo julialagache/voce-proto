@@ -14,7 +14,7 @@ CE QUE FAIT LE SITE
 1. AJOUTER TES MUSIQUES
 Mets tes fichiers dans le dossier audio/ avec EXACTEMENT ces noms (mp3 conseillé) :
 
-  1-padre-archive.mp3         1-padre-reprise.mp3
+  1-eccobella-archive.mp3     1-eccobella-reprise.mp3
   2-lamentu-archive.mp3       2-lamentu-reprise.mp3
   3-pinu-archive.mp3          3-pinu-reprise.mp3
   4-ziamaria-archive.mp3      4-ziamaria-reprise.mp3
