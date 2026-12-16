@@ -37,9 +37,13 @@ window.VOCE = {
   chants: [
     {
       phrase: "Trois voix qui tiennent ensemble depuis toujours",
-      archive: { titre: "Padre", qui: "Chanteurs de Tagliu", annee: "1960",
+      // Madrigale de Tagliu. Archive : extrait de 27 s du site du Musée de la Corse.
+      // TODO à vérifier avec le responsable des archives : c'est sans doute la version
+      // de Jules Bernardini et ses fils, 11.09.1973, fonds W. Laade.
+      archive: { titre: "Ecco bella", qui: "Jules Bernardini et ses fils", annee: "1973",
                  audio: "audio/1-padre-archive.mp3", vignette: "img/1-archive.jpg" },
-      reprise: { titre: "Padre", qui: "A Cumpagnia", annee: "2019",
+      // TODO : année de l'enregistrement d'A Cumpagnia (youtube.com/watch?v=kz01g_ThwWI)
+      reprise: { titre: "Ecco bella", qui: "A Cumpagnia", annee: "",
                  audio: "audio/1-padre-reprise.mp3", vignette: "img/1-reprise.jpg" }
     },
     {

@@ -191,7 +191,7 @@
       const v = chant[cote];
       $('carte').classList.toggle('reprise', cote === 'reprise');
       $('carte-titre').textContent = v.titre;
-      $('carte-qui').textContent = v.qui + ', ' + v.annee;
+      $('carte-qui').textContent = v.annee ? v.qui + ', ' + v.annee : v.qui;   // pas d'année connue : on ne l'affiche pas
       $('vignette').style.backgroundImage = v.vignette ? 'url(' + v.vignette + ')' : 'none';
     }
   }
