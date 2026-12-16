@@ -58,7 +58,6 @@ main { position: fixed; inset: 0; }
 
 /* ---------- story d'un chant ---------- */
 .story--chant { justify-content: flex-start; padding-top: calc(env(safe-area-inset-top) + 72px); }
-.story--chant .grand { min-height: 3em; display: flex; align-items: center; justify-content: center; transition: opacity .4s; }
 
 .carte { margin-top: auto; margin-bottom: auto; display: flex; align-items: center; gap: 14px; width: min(86vw, 330px); padding: 12px; border-radius: 8px;
   background: var(--papier); color: var(--nuit); text-align: left; box-shadow: 0 18px 40px rgba(0,0,0,.45); opacity: 0; transition: transform .15s linear, opacity .25s linear; }

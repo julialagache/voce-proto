@@ -165,7 +165,6 @@
      ========================================================= */
   function afficherChant() {
     const chant = C.chants[indexChant];
-    $('phrase').textContent = chant.phrase;
     $('photo-archive').style.backgroundImage = 'url(' + (chant.photoArchive || C.photoArchive) + ')';
     $('photo-reprise').style.backgroundImage = 'url(' + (chant.photoReprise || C.photoReprise) + ')';
     afficherProgression();
@@ -205,7 +204,6 @@
     if (n >= N) { terminer(); return; }
     if (n < 0) return;
     enTransition = true;
-    $('phrase').style.opacity = 0;
     $('carte').style.opacity = 0;
     if (ctx) Object.values(pistes).forEach((p) => p.gain.gain.setTargetAtTime(0, ctx.currentTime, 0.15));
     setTimeout(() => {
@@ -213,7 +211,6 @@
       enTransition = false;
       afficherChant();
       if (ctx) { chargerSons(); appliquerVolumes(); }
-      $('phrase').style.opacity = 1;
       history.replaceState(null, '', '?zone=' + (n + 1) + (simulation ? '&sim=1' : ''));
     }, 600);
   }
