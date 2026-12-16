@@ -11,13 +11,17 @@ window.VOCE = {
   // De combien il faut tourner le téléphone (en degrés) pour n'entendre qu'une version.
   angleComplet: 40,
 
+  // Zone où l'on entend les deux voix en même temps (en degrés de chaque côté du centre).
+  // Au delà, on n'entend plus qu'une seule voix. Plus petit = bascule plus franche.
+  zoneMelange: 10,
+
   // Tant que le visiteur est tourné de moins de ce nombre de degrés, le chant reste caché à l'écran.
   // Il doit se tourner vers un mur pour découvrir le titre et le chanteur.
   angleCache: 12,
 
   // Son qui « flotte » : volume général (0 à 1) et part d'écho (0 = son sec, 1 = très lointain).
   volume: 0.6,
-  echo: 0.45,
+  echo: 0.3,
 
   // Fond : la caméra arrière du téléphone (on voit le couloir). Mettre false pour garder les photos.
   camera: true,

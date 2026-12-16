@@ -12,7 +12,8 @@
   /* ---------- état ---------- */
   let indexChant = 0;          // chant en cours
   let pas = 0;                 // pas faits dans ce chant
-  let melange = 0.5;           // 0 = archive, 1 = reprise
+  let melange = 0.5;           // 0 = archive, 1 = reprise (pour l'image : carte, photo)
+  let melangeSon = 0.5;        // pareil pour le son, mais la bascule est plus rapide
   let capReference = null;     // direction "face au couloir"
   let capActuel = null;
   let angleSim = 0;
@@ -78,7 +79,7 @@
     sortie.gain.value = C.volume ?? 0.6;
     const sec = ctx.createGain(); sec.gain.value = 1 - echo * 0.6;
     const mouille = ctx.createGain(); mouille.gain.value = echo;
-    const salle = creerEcho(3);
+    const salle = creerEcho(1.6);   // écho court : la voix qu'on quitte ne traîne pas
     entree.connect(doux);
     doux.connect(sec).connect(sortie);
     doux.connect(salle).connect(mouille).connect(sortie);
@@ -155,8 +156,8 @@
   function appliquerVolumes() {
     if (!ctx) return;
     // mélange à puissance constante
-    pistes.archive.gain.gain.setTargetAtTime(Math.cos(melange * Math.PI / 2), ctx.currentTime, 0.08);
-    pistes.reprise.gain.gain.setTargetAtTime(Math.sin(melange * Math.PI / 2), ctx.currentTime, 0.08);
+    pistes.archive.gain.gain.setTargetAtTime(Math.cos(melangeSon * Math.PI / 2), ctx.currentTime, 0.04);
+    pistes.reprise.gain.gain.setTargetAtTime(Math.sin(melangeSon * Math.PI / 2), ctx.currentTime, 0.04);
   }
 
   /* =========================================================
@@ -270,6 +271,9 @@
   function majMelange(angle) {
     const A = C.angleComplet;
     melange = Math.min(1, Math.max(0, (angle + A) / (2 * A)));
+    // son : les deux voix ne se mélangent que dans une petite zone au centre
+    const Z = Math.max(1, C.zoneMelange || 10);
+    melangeSon = Math.min(1, Math.max(0, (angle + Z) / (2 * Z)));
     if (!astuceVue && Math.abs(angle) > A * 0.6) { astuceVue = true; $('astuce').classList.add('cache'); }
     appliquerVolumes();
     afficherMelange();
