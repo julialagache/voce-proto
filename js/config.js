@@ -64,7 +64,8 @@ window.VOCE = {
     {
       phrase: "Un chant de deuil devenu un chant de joie",
       archive: { titre: "O zia Maria", qui: "GhjuvanAndria Culioli", annee: "1962",
-                 audio: "audio/4-ziamaria-archive.mp3", vignette: "img/4-archive.jpg" },
+                 audio: "audio/4-ziamaria-archive.mp3", vignette: "img/4-archive.jpg",
+                 debut: 20 },   // commence à 20 s
       reprise: { titre: "A Ballata", qui: "Zamballarana", annee: "1999",
                  audio: "audio/4-ziamaria-reprise.mp3", vignette: "img/4-reprise.jpg" }
     },
