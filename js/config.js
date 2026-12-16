@@ -58,7 +58,8 @@ window.VOCE = {
       archive: { titre: "U pinu tunisianu", qui: "J. Mondoloni", annee: "1949",
                  audio: "audio/3-pinu-archive.mp3", vignette: "img/3-archive.jpg" },
       reprise: { titre: "U pinu tunisianu", qui: "Diana di l’alba", annee: "1979",
-                 audio: "audio/3-pinu-reprise.mp3", vignette: "img/3-reprise.jpg" }
+                 audio: "audio/3-pinu-reprise.mp3", vignette: "img/3-reprise.jpg",
+                 debut: 65 }   // commence à 1 min 05 : avant, il n'y a pas de paroles
     },
     {
       phrase: "Un chant de deuil devenu un chant de joie",
